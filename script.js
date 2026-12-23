@@ -228,6 +228,83 @@ skills.forEach(function(skill) {
 });
 
 
+// Adding Portfolio Section
+
+const portfolioSection = document.createElement("section");
+portfolioSection.id = "portfolio";
+
+const portfolioContainer = document.createElement("div");
+portfolioContainer.classList.add("container");
+
+const portfolioHeading = document.createElement("h2");
+portfolioHeading.classList.add("section-title");
+portfolioHeading.textContent = "My Projects";
+
+const portfolioUnderline = document.createElement("div");
+portfolioUnderline.classList.add("section-title-underline");
+
+const portfolioContent = document.createElement("div");
+portfolioContent.classList.add("portfolio-content");
+
+// Append elements
+
+portfolioSection.append(portfolioContainer);
+portfolioContainer.append(
+    portfolioHeading,
+    portfolioUnderline,
+    portfolioContent
+);
+
+// Insert portfolio section after skills section
+
+skillsSection.after(portfolioSection);
+
+//portfolio projects array
+const portfolioProjects = [
+    { title: "Mama's Kitchen", description: "A responsive web design showing Mama's ready-to-eat meals available for delivery.", link: "https://mini-cart-one.vercel.app/", tools: ["HTML, ", "CSS, ", "JavaScript"], image: "Mama's Kitchen.png" },
+    { title: "Travel Website", description: "A website design for a travel agency that allows their customer to see the services they offer and to book a trip.", link: "https://www.figma.com/design/gwzqMkJrOQOLYp9CZzUkwC/Designs?node-id=0-1&t=4dYiIuStk05D2M8r-1", tools: ["Figma"], image: "Travel UI.png" },
+    { title: "Project 3", description: "A mobile app prototype", link: "https://example.com/project3", tools: ["Figma"], image: "https://via.placeholder.com/150" }
+];
+
+//display portfolio projects using forEach()
+
+portfolioProjects.forEach(function(project) {
+    const projectCard = document.createElement("div");
+    projectCard.classList.add("project-card");
+
+    const projectImage = document.createElement("img");
+    projectImage.src = project.image;
+    projectImage.alt = project.title;
+
+    const projectInfo = document.createElement("div");
+    projectInfo.classList.add("project-info");
+
+    const projectTitle = document.createElement("h3");
+    projectTitle.textContent = project.title;
+
+    const projectDescription = document.createElement("p");
+    projectDescription.textContent = project.description;
+
+    const projectTools = document.createElement("div");
+    projectTools.classList.add("project-tools");
+
+    project.tools.forEach(function(tool) {
+        const toolElement = document.createElement("span");
+        toolElement.textContent = tool;
+        toolElement.classList.add("tool");
+        projectTools.append(toolElement);
+    });
+
+    const projectLink = document.createElement("a");
+    projectLink.href = project.link;
+    projectLink.textContent = "View Project";
+    projectLink.target = "_blank";
+
+    projectInfo.append(projectTitle, projectDescription, projectTools, projectLink);
+    projectCard.append(projectImage, projectInfo);
+    portfolioContent.append(projectCard);
+});
+
 
 /* ==========================================
  EVENT LISTENERS
