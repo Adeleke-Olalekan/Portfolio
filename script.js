@@ -263,7 +263,8 @@ skillsSection.after(portfolioSection);
 const portfolioProjects = [
     { title: "Mama's Kitchen", description: "A responsive web design showing Mama's ready-to-eat meals available for delivery.", link: "https://mini-cart-one.vercel.app/", tools: ["HTML, ", "CSS, ", "JavaScript"], image: "Mama's Kitchen.png" },
     { title: "Travel Website", description: "A website design for a travel agency that allows their customer to see the services they offer and to book a trip.", link: "https://www.figma.com/design/gwzqMkJrOQOLYp9CZzUkwC/Designs?node-id=0-1&t=4dYiIuStk05D2M8r-1", tools: ["Figma"], image: "Travel UI.png" },
-    { title: "Project 3", description: "A mobile app prototype", link: "https://example.com/project3", tools: ["Figma"], image: "https://via.placeholder.com/150" }
+    { title: "Project 3", description: "A finance mobile app prototype. Still a work in progress.", link: "https://example.com/project3", tools: ["Figma"], image: "https://via.placeholder.com/150" },
+    { title: "Estate Pinnacle", description: "A real estate website design", link: "https://www.figma.com/design/gwzqMkJrOQOLYp9CZzUkwC/Designs?node-id=167-2&t=qh1lNOAmhZtqjf9i-1", tools: ["Figma"], image: "Real Estate.png" }
 ];
 
 //display portfolio projects using forEach()
