@@ -363,6 +363,9 @@ body.dark-mode {
   color: white;
   border-color: #555;
 }
+.dark-mode .portfolio-content {
+  color: black;
+}
 
 .dark-mode #contact {
   background-color: black;
