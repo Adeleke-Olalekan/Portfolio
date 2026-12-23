@@ -306,6 +306,34 @@ portfolioProjects.forEach(function(project) {
     portfolioContent.append(projectCard);
 });
 
+// Add read more / read less functionality for portfolio projects
+
+const projectCards = document.querySelectorAll(".project-card");
+
+projectCards.forEach(function(card, index) 
+    {if (index > 1) {card.hidden = true;}
+});
+
+const readMorePortfolioButton = document.createElement("button");
+readMorePortfolioButton.textContent = "Read more";
+
+portfolioContent.after(readMorePortfolioButton);
+
+let isPortfolioExpanded = false;
+
+readMorePortfolioButton.addEventListener("click", function() {
+    isPortfolioExpanded = !isPortfolioExpanded;
+
+    projectCards.forEach(function(card, index) {
+        if (index > 1) {
+            card.hidden = !isPortfolioExpanded;
+        }
+    });
+
+    readMorePortfolioButton.textContent = isPortfolioExpanded ? "Read less" : "Read more";
+});
+
+
 
 /* ==========================================
  EVENT LISTENERS
